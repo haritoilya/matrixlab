@@ -193,11 +193,15 @@
     });
   });
 
-  /* 7. Фон с точкой фокуса: точка фото (data-focus-x/y, в пикселях исходника) всегда в центре блока.
-        Фото масштабируется минимально, но так, чтобы блок был закрыт целиком и точка могла встать в центр. */
+  /* 7. Фон с точкой фокуса: точка фото (data-focus-x/y, в пикселях исходника) ставится в заданное место блока:
+        по вертикали — в середину видимой части, по горизонтали — в центр, а на широких экранах
+        (от data-focus-wide-from px) — на долю ширины data-focus-wide-at (0.625 = середина третьей четверти).
+        Фото масштабируется минимально, но так, чтобы блок был закрыт целиком. */
   $$('.ml-focus').forEach(function (el) {
     var fx = +el.getAttribute('data-focus-x'), fy = +el.getAttribute('data-focus-y');
     var iw = +el.getAttribute('data-img-w'), ih = +el.getAttribute('data-img-h');
+    var wideAt = +el.getAttribute('data-focus-wide-at') || 0.5;
+    var wideFrom = +el.getAttribute('data-focus-wide-from') || 1024;
     if (!fx || !fy || !iw || !ih) return;
     function fit() {
       var w = el.clientWidth, h = el.clientHeight;
@@ -205,9 +209,10 @@
       // центр по вертикали: середина той части блока, что видна на первом экране (без шапки и того, что ниже края)
       var top = el.getBoundingClientRect().top + window.pageYOffset;
       var cy = Math.max(1, Math.min(h, window.innerHeight - top)) / 2;
-      var cx = w / 2;
+      var cx = w * (w >= wideFrom ? wideAt : 0.5);
       var s = Math.max(
-        cx / Math.min(fx, iw - fx),        // хватает фото слева и справа от точки
+        cx / fx,                           // хватает фото слева от точки
+        (w - cx) / (iw - fx),              // хватает фото справа от точки
         cy / fy,                           // хватает фото над точкой
         (h - cy) / (ih - fy)               // хватает фото под точкой до низа блока
       );
