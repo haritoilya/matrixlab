@@ -211,9 +211,15 @@
         cy / fy,                           // хватает фото над точкой
         (h - cy) / (ih - fy)               // хватает фото под точкой до низа блока
       );
+      var x0 = cx - fx * s, y0 = cy - fy * s;
       el.style.backgroundSize = (iw * s) + 'px ' + (ih * s) + 'px';
-      el.style.backgroundPosition = (cx - fx * s) + 'px ' + (cy - fy * s) + 'px';
+      el.style.backgroundPosition = x0 + 'px ' + y0 + 'px';
+      if (stars) {   // слой звёздочек повторяет размер и положение фото
+        stars.style.left = x0 + 'px'; stars.style.top = y0 + 'px';
+        stars.style.width = (iw * s) + 'px'; stars.style.height = (ih * s) + 'px';
+      }
     }
+    var stars = $('.ml-stars', el);
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
     else window.addEventListener('resize', fit);
