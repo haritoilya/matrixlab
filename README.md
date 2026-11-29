@@ -75,3 +75,25 @@ python scripts/build-en.py
 добавьте их в `en.json` и запустите скрипт ещё раз. Английские страницы руками не правьте:
 при следующей сборке изменения перезапишутся.
 
+
+## Резервные версии
+
+Каждая версия сайта сохраняется отдельной веткой `backup/vNN-ГГГГ-ММ-ДД-описание`
+(список: https://github.com/haritoilya/matrixlab/branches/all?query=backup).
+Чтобы вернуть сайт к версии, например `backup/v04-2026-11-24-domain`:
+
+```
+git fetch origin
+git checkout main
+git restore --source origin/backup/v04-2026-11-24-domain --worktree --staged -- .
+git commit -m "Откат к v04-2026-11-24-domain"
+git push
+```
+
+История при этом не теряется: откат — это новый коммит, его тоже можно отменить.
+
+## Фон главной
+
+Фото `assets/img/hero-ocean.webp` (2000×595). Глаз девушки (пиксель x=1315, y=301) всегда
+стоит в центре видимой части экрана: это делает `site.js` по атрибутам `data-focus-x/y`
+у блока `.ml-focus` в `index.html`. При замене фото поменяйте эти числа и `data-img-w/h`.
