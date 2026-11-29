@@ -196,6 +196,7 @@
   /* 7. Фон с точкой фокуса: точка фото (data-focus-x/y, в пикселях исходника) ставится в заданное место блока:
         по вертикали — в середину видимой части, по горизонтали — на долю ширины data-focus-narrow-at (0.5 = центр), а на широких экранах
         (от data-focus-wide-from px) — на долю ширины data-focus-wide-at (0.625 = середина третьей четверти).
+        Если data-fit-wide="cover", на широких экранах фото просто закрывает блок по центру, как есть.
         Фото масштабируется минимально, но так, чтобы блок был закрыт целиком. */
   $$('.ml-focus').forEach(function (el) {
     var fx = +el.getAttribute('data-focus-x'), fy = +el.getAttribute('data-focus-y');
@@ -203,21 +204,28 @@
     var wideAt = +el.getAttribute('data-focus-wide-at') || 0.5;
     var wideFrom = +el.getAttribute('data-focus-wide-from') || 1024;
     var narrowAt = +el.getAttribute('data-focus-narrow-at') || 0.5;
+    var wideCover = el.getAttribute('data-fit-wide') === 'cover';
     if (!fx || !fy || !iw || !ih) return;
     function fit() {
       var w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
-      // центр по вертикали: середина той части блока, что видна на первом экране (без шапки и того, что ниже края)
-      var top = el.getBoundingClientRect().top + window.pageYOffset;
-      var cy = Math.max(1, Math.min(h, window.innerHeight - top)) / 2;
-      var cx = w * (w >= wideFrom ? wideAt : narrowAt);
-      var s = Math.max(
-        cx / fx,                           // хватает фото слева от точки
-        (w - cx) / (iw - fx),              // хватает фото справа от точки
-        cy / fy,                           // хватает фото над точкой
-        (h - cy) / (ih - fy)               // хватает фото под точкой до низа блока
-      );
-      var x0 = cx - fx * s, y0 = cy - fy * s;
+      var s, x0, y0;
+      if (w >= wideFrom && wideCover) {
+        s = Math.max(w / iw, h / ih);      // как есть: закрыть блок, по центру
+        x0 = (w - iw * s) / 2; y0 = (h - ih * s) / 2;
+      } else {
+        // центр по вертикали: середина той части блока, что видна на первом экране (без шапки и того, что ниже края)
+        var top = el.getBoundingClientRect().top + window.pageYOffset;
+        var cy = Math.max(1, Math.min(h, window.innerHeight - top)) / 2;
+        var cx = w * (w >= wideFrom ? wideAt : narrowAt);
+        s = Math.max(
+          cx / fx,                           // хватает фото слева от точки
+          (w - cx) / (iw - fx),              // хватает фото справа от точки
+          cy / fy,                           // хватает фото над точкой
+          (h - cy) / (ih - fy)               // хватает фото под точкой до низа блока
+        );
+        x0 = cx - fx * s; y0 = cy - fy * s;
+      }
       el.style.backgroundSize = (iw * s) + 'px ' + (ih * s) + 'px';
       el.style.backgroundPosition = x0 + 'px ' + y0 + 'px';
       if (stars) {   // слой звёздочек повторяет размер и положение фото

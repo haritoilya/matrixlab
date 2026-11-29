@@ -22,8 +22,8 @@
 .ml-lang a:not([aria-current]):hover { background: #e6f3f5; }
 @media print { .ml-lang { display: none; } }
 
-/* фон главной: глаз девушки всегда в центре экрана (точный расчёт в site.js, здесь приближение без JS) */
-.ml-focus { background-size: cover; background-position: 65.75% 50.6%; background-repeat: no-repeat; }
+/* фон главной: на компьютере фото как есть, на телефоне лицо в правой половине (точный расчёт в site.js) */
+.ml-focus { background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; }
 .ml-focus { overflow: hidden; }
 
 /* блок с фото на главной ровно по высоте видимого экрана (без шапки), чтобы фото не растягивалось ради невидимой части */
