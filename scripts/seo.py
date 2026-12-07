@@ -9,6 +9,8 @@ import json
 import re
 
 SITE_URL = "https://matrixlab.pro"
+# search engine ownership checks (Google is verified by a DNS TXT record, Bing via Google import)
+VERIFY = '<meta name="yandex-verification" content="82e572fdee9aeeeb">'
 SKIP = {"landingtusur"}          # pages that are not part of the Matrix Lab site
 
 COMPANY = {
@@ -185,7 +187,7 @@ def jsonld(html, lang, path):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     data = data.replace('</', '<\\/')
-    return ('\n<!--ld--><link rel="canonical" href="%s"><script type="application/ld+json">\n%s\n</script><!--/ld-->'
+    return ('\n<!--ld-->' + VERIFY + '<link rel="canonical" href="%s"><script type="application/ld+json">\n%s\n</script><!--/ld-->'
             % (page_url, data))
 
 
