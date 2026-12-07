@@ -28,48 +28,58 @@ COMPANY = {
     "same_as": ["https://vk.com/public216438684"],
     "sgr": "RU.77.99.11.003.R.003070.09.22",
     "sgr_date": "05.09.2022",
-    "halal": "РОСС RU.32530.04ХЛЛ0.ОС06.31895",
-    "kosher": "РОСС RU.32478.04.КОШ0.ОС02.04324",
-    "cert_period": "11.04.2023–10.04.2026",
+    "year": "2026",
 }
 C = COMPANY
 
 LEGAL = {
     "ru": [
-        "<b>%s (Matrix Lab)</b>" % C["legal_ru"],
+        "%s (Matrix Lab). %s" % (C["legal_ru"], C["year"]),
         "ИНН %s · ОГРН %s" % (C["inn"], C["ogrn"]),
         "Адрес: %s, г. %s, %s" % (C["postcode"], C["city_ru"], C["street_ru"]),
         'Эл. почта: <a href="mailto:%s">%s</a>' % (C["email"], C["email"]),
         "Свидетельство о государственной регистрации № %s от %s" % (C["sgr"], C["sgr_date"]),
-        "Сертификат «Халяль» № %s, срок действия %s" % (C["halal"], C["cert_period"]),
-        "Сертификат кошерности № %s, срок действия %s" % (C["kosher"], C["cert_period"]),
         "БАД. Не является лекарственным средством.",
     ],
     "en": [
-        "<b>%s</b>" % C["legal_en"],
+        "%s. %s" % (C["legal_en"], C["year"]),
         "TIN (INN) %s · PSRN (OGRN) %s" % (C["inn"], C["ogrn"]),
         "Address: %s, %s, Russia, %s" % (C["street_en"], C["city_en"], C["postcode"]),
         'Email: <a href="mailto:%s">%s</a>' % (C["email"], C["email"]),
         "State registration certificate No. %s of %s" % (C["sgr"], C["sgr_date"]),
-        "Halal certificate No. %s, valid %s" % (C["halal"].replace("РОСС", "ROSS"), C["cert_period"]),
-        "Kosher certificate No. %s, valid %s" % (C["kosher"].replace("РОСС", "ROSS"), C["cert_period"]),
         "Dietary supplement. Not a medicine.",
     ],
 }
 
-LEGAL_RE = re.compile(r'<!--ml-legal-->.*?<!--/ml-legal-->', re.S)
+LEGAL_RE = re.compile(r'<!--ml-legal-->.*?<!--/ml-legal-->', re.S)       # replaced the copyright line
+LEGAL_SEC_RE = re.compile(r'<!--ml-legal-sec-->.*?<!--/ml-legal-sec-->', re.S)  # own footer section
+SLOT = '<!--ml-legal-slot-->'
+COPYRIGHT = '<div class="sb-text-opacity sb-font-p3">ООО "Мейтрикс Лаб". 2026</div>'
 LD_RE = re.compile(r'\s*<!--ld-->.*?<!--/ld-->', re.S)
 FAQ_RE = re.compile(r'<h5 class="s-faq-type-3__ask[^"]*">(.*?)</h5><div class="s-faq-type-3__answer"><div class="s-faq-type-3__answer-text[^"]*">(.*?)</div></div></div>', re.S)
 
 
 def strip(html):
-    return LD_RE.sub('', LEGAL_RE.sub('', html))
+    html = LEGAL_SEC_RE.sub('', html)
+    html = LEGAL_RE.sub(SLOT, html)
+    return LD_RE.sub('', html)
 
 
-def legal_block(lang):
-    rows = ''.join('<p>%s</p>' % r for r in LEGAL[lang])
-    return ('<!--ml-legal--><footer class="ml-legal" aria-label="%s"><div class="ml-legal__in">%s</div></footer><!--/ml-legal-->'
-            % ('Company details' if lang == 'en' else 'Реквизиты', rows))
+def legal_lines(lang):
+    """Company details in the same style as the builder's copyright line."""
+    return ('<div class="sb-text-opacity sb-font-p3 ml-legal">%s</div>'
+            % '<br>'.join(LEGAL[lang]))
+
+
+def put_legal(html, lang):
+    block = '<!--ml-legal-->' + legal_lines(lang) + '<!--/ml-legal-->'
+    if SLOT in html:
+        return html.replace(SLOT, block, 1)
+    if COPYRIGHT in html:
+        return html.replace(COPYRIGHT, block, 1)
+    sec = ('<!--ml-legal-sec--><section class="ml-legal-sec sb-text-dark sb-padding-top_s sb-padding-bottom_s">'
+           '<div class="sb-container sb-m-clear-bottom">%s</div></section><!--/ml-legal-sec-->' % legal_lines(lang))
+    return html.replace('<template id="popups-stash">', sec + '<template id="popups-stash">', 1)
 
 
 def text(s):
@@ -181,5 +191,5 @@ def add(html, lang, path):
         return html
     html = html.replace('</head>', jsonld(html, lang, path) + '\n</head>', 1)
     if '<template id="popups-stash">' in html:
-        html = html.replace('<template id="popups-stash">', legal_block(lang) + '<template id="popups-stash">', 1)
+        html = put_legal(html, lang)
     return html
