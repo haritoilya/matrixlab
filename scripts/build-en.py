@@ -6,12 +6,16 @@ Usage (from the site root):  python scripts/build-en.py
 - Translations live in scripts/i18n/en.json as {"Russian text": "English text"}.
   If a Russian page changes, the script lists the new phrases that have no
   translation yet; add them to en.json and run the script again.
-- Adds the RU/EN switcher and hreflang tags to every Russian and English page.
+- Adds the RU/EN switcher and hreflang tags to every Russian and English page,
+  plus the company details footer and JSON-LD from scripts/seo.py.
 - BASE is the path the site is served from: "/matrixlab" on
   haritoilya.github.io/matrixlab/, "" on the matrixlab.pro domain.
   SITE_URL is the full address used in hreflang tags.
 """
 import json, os, re, sys, glob
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo  # company details in the footer + JSON-LD
 
 BASE = ""
 SITE_URL = "https://matrixlab.pro"
@@ -70,6 +74,7 @@ def decorate(html, lang, path):
     html = SWITCH.sub('', html)
     html = HREFLANG.sub('', html)
     html = OLD_EN.sub('', html)
+    html = seo.add(html, lang, path)
     ru, en = url('ru', path), url('en', path)
     tags = ('\n<!--hreflang--><link rel="alternate" hreflang="ru" href="%s%s">'
             '<link rel="alternate" hreflang="en" href="%s%s"><!--/hreflang-->'
@@ -101,7 +106,7 @@ def main():
         src = os.path.join(ROOT, rel)
         ru_html = open(src, encoding='utf-8').read()
         path = page_path(rel)
-        en_html = translate(SWITCH.sub('', HREFLANG.sub('', ru_html)), fn)
+        en_html = translate(seo.strip(SWITCH.sub('', HREFLANG.sub('', ru_html))), fn)
         en_html = en_html.replace('<html lang="ru"', '<html lang="en"', 1)
         en_html = page_re.sub('href="%s/en/' % BASE, en_html)
         en_html = decorate(en_html, 'en', path)

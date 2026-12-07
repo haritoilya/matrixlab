@@ -1,33 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://matrixlab.pro/articleinrussian</loc></url>
-  <url><loc>https://matrixlab.pro/booklet</loc></url>
-  <url><loc>https://matrixlab.pro/confpolicy</loc></url>
-  <url><loc>https://matrixlab.pro/corporate</loc></url>
-  <url><loc>https://matrixlab.pro/halal</loc></url>
-  <url><loc>https://matrixlab.pro</loc></url>
-  <url><loc>https://matrixlab.pro/kosher</loc></url>
-  <url><loc>https://matrixlab.pro/news</loc></url>
-  <url><loc>https://matrixlab.pro/offer</loc></url>
-  <url><loc>https://matrixlab.pro/partners</loc></url>
-  <url><loc>https://matrixlab.pro/product</loc></url>
-  <url><loc>https://matrixlab.pro/source</loc></url>
-  <url><loc>https://matrixlab.pro/sport</loc></url>
-  <url><loc>https://matrixlab.pro/sticker</loc></url>
-  <url><loc>https://matrixlab.pro/svidetelstvo</loc></url>
-  <url><loc>https://matrixlab.pro/en/articleinrussian</loc></url>
-  <url><loc>https://matrixlab.pro/en/booklet</loc></url>
-  <url><loc>https://matrixlab.pro/en/confpolicy</loc></url>
-  <url><loc>https://matrixlab.pro/en/corporate</loc></url>
-  <url><loc>https://matrixlab.pro/en/halal</loc></url>
-  <url><loc>https://matrixlab.pro/en/</loc></url>
-  <url><loc>https://matrixlab.pro/en/kosher</loc></url>
-  <url><loc>https://matrixlab.pro/en/news</loc></url>
-  <url><loc>https://matrixlab.pro/en/offer</loc></url>
-  <url><loc>https://matrixlab.pro/en/partners</loc></url>
-  <url><loc>https://matrixlab.pro/en/product</loc></url>
-  <url><loc>https://matrixlab.pro/en/source</loc></url>
-  <url><loc>https://matrixlab.pro/en/sport</loc></url>
-  <url><loc>https://matrixlab.pro/en/sticker</loc></url>
-  <url><loc>https://matrixlab.pro/en/svidetelstvo</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://matrixlab.pro/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/"/></url>
+  <url><loc>https://matrixlab.pro/en/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/"/></url>
+  <url><loc>https://matrixlab.pro/articleinrussian/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/articleinrussian/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/articleinrussian/"/></url>
+  <url><loc>https://matrixlab.pro/en/articleinrussian/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/articleinrussian/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/articleinrussian/"/></url>
+  <url><loc>https://matrixlab.pro/booklet/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/booklet/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/booklet/"/></url>
+  <url><loc>https://matrixlab.pro/en/booklet/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/booklet/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/booklet/"/></url>
+  <url><loc>https://matrixlab.pro/confpolicy/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/confpolicy/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/confpolicy/"/></url>
+  <url><loc>https://matrixlab.pro/en/confpolicy/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/confpolicy/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/confpolicy/"/></url>
+  <url><loc>https://matrixlab.pro/corporate/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/corporate/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/corporate/"/></url>
+  <url><loc>https://matrixlab.pro/en/corporate/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/corporate/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/corporate/"/></url>
+  <url><loc>https://matrixlab.pro/experts/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/experts/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/experts/"/></url>
+  <url><loc>https://matrixlab.pro/en/experts/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/experts/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/experts/"/></url>
+  <url><loc>https://matrixlab.pro/halal/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/halal/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/halal/"/></url>
+  <url><loc>https://matrixlab.pro/en/halal/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/halal/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/halal/"/></url>
+  <url><loc>https://matrixlab.pro/kosher/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/kosher/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/kosher/"/></url>
+  <url><loc>https://matrixlab.pro/en/kosher/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/kosher/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/kosher/"/></url>
+  <url><loc>https://matrixlab.pro/news/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/news/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/news/"/></url>
+  <url><loc>https://matrixlab.pro/en/news/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/news/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/news/"/></url>
+  <url><loc>https://matrixlab.pro/offer/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/offer/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/offer/"/></url>
+  <url><loc>https://matrixlab.pro/en/offer/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/offer/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/offer/"/></url>
+  <url><loc>https://matrixlab.pro/partners/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/partners/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/partners/"/></url>
+  <url><loc>https://matrixlab.pro/en/partners/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/partners/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/partners/"/></url>
+  <url><loc>https://matrixlab.pro/product/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/product/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/product/"/></url>
+  <url><loc>https://matrixlab.pro/en/product/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/product/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/product/"/></url>
+  <url><loc>https://matrixlab.pro/source/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/source/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/source/"/></url>
+  <url><loc>https://matrixlab.pro/en/source/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/source/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/source/"/></url>
+  <url><loc>https://matrixlab.pro/sport/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/sport/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/sport/"/></url>
+  <url><loc>https://matrixlab.pro/en/sport/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/sport/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/sport/"/></url>
+  <url><loc>https://matrixlab.pro/sticker/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/sticker/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/sticker/"/></url>
+  <url><loc>https://matrixlab.pro/en/sticker/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/sticker/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/sticker/"/></url>
+  <url><loc>https://matrixlab.pro/svidetelstvo/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/svidetelstvo/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/svidetelstvo/"/></url>
+  <url><loc>https://matrixlab.pro/en/svidetelstvo/</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://matrixlab.pro/svidetelstvo/"/><xhtml:link rel="alternate" hreflang="en" href="https://matrixlab.pro/en/svidetelstvo/"/></url>
 </urlset>
