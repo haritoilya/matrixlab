@@ -54,6 +54,7 @@ LEGAL = {
 LEGAL_RE = re.compile(r'<!--ml-legal-->.*?<!--/ml-legal-->', re.S)       # replaced the copyright line
 LEGAL_SEC_RE = re.compile(r'<!--ml-legal-sec-->.*?<!--/ml-legal-sec-->', re.S)  # own footer section
 SLOT = '<!--ml-legal-slot-->'
+DIVIDER = re.compile(r'<div class="s-footer-customer-type-4__divider">.*?</div></div>', re.S)
 COPYRIGHT = '<div class="sb-text-opacity sb-font-p3">ООО "Мейтрикс Лаб". 2026</div>'
 LD_RE = re.compile(r'\s*<!--ld-->.*?<!--/ld-->', re.S)
 FAQ_RE = re.compile(r'<h5 class="s-faq-type-3__ask[^"]*">(.*?)</h5><div class="s-faq-type-3__answer"><div class="s-faq-type-3__answer-text[^"]*">(.*?)</div></div></div>', re.S)
@@ -77,6 +78,9 @@ def put_legal(html, lang):
         return html.replace(SLOT, block, 1)
     if COPYRIGHT in html:
         return html.replace(COPYRIGHT, block, 1)
+    m = DIVIDER.search(html)          # builder footer without a copyright line: put it under the divider
+    if m:
+        return html[:m.end()] + block + html[m.end():]
     sec = ('<!--ml-legal-sec--><section class="ml-legal-sec sb-text-dark sb-padding-top_s sb-padding-bottom_s">'
            '<div class="sb-container sb-m-clear-bottom">%s</div></section><!--/ml-legal-sec-->' % legal_lines(lang))
     return html.replace('<template id="popups-stash">', sec + '<template id="popups-stash">', 1)
