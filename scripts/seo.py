@@ -68,7 +68,7 @@ def strip(html):
 
 def legal_lines(lang):
     """Company details in the same style as the builder's copyright line."""
-    return ('<div class="sb-text-opacity sb-font-p3 ml-legal">%s</div>'
+    return ('<div class="sb-text-opacity sb-font-p3 ml-req">%s</div>'
             % '<br>'.join(LEGAL[lang]))
 
 
